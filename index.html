@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50/30/20 Budget Planner – monthly budget calculator you can print</title>
+<meta name="description" content="Split your monthly income with the 50/30/20 rule, list your expenses and see where you are over or under – then print your budget.">
+<style>
+:root{--b:#5B3DF5;--a:#FF7A59;--soft:#f1eefe;--ink:#1f2333;--mu:#5f6368;--ln:#e3e5ea;--bg:#f7f7fa}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.c{max-width:900px;margin:0 auto;padding:22px 16px 40px}h1{font-size:1.65rem;line-height:1.25;margin:.2em 0 .25em;color:var(--b)}
+.lead{color:var(--mu);margin:0 0 16px}.card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:18px;margin:0 0 14px}
+label{display:block;font-weight:600;font-size:.92rem;margin:0 0 6px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+input,select,textarea{width:100%;padding:10px 12px;font:inherit;border:1px solid #cfd4dc;border-radius:9px;background:#fff}textarea{min-height:120px}
+input:focus,select:focus,textarea:focus,button:focus{outline:2px solid var(--b);outline-offset:1px}
+button{font:inherit;font-weight:700;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;background:var(--b);color:#fff}button.ghost{background:var(--soft);color:var(--b)}
+.big{font-size:2.1rem;font-weight:800;color:var(--b);line-height:1.15}.note{font-size:.88rem;color:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}.stat{background:var(--soft);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:1.2rem}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:7px 8px;border:1px solid var(--ln);text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.best td{background:#e9f7ee;font-weight:700}
+a{color:var(--b)}.btn{display:inline-block;background:var(--b);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:9px}.btn.alt{background:var(--a);color:#2a1a00}
+.foot{font-size:.88rem;color:var(--mu);text-align:center;margin-top:18px}.hide{display:none}
+@media print{.noprint{display:none!important}body{background:#fff}.card{border:0;padding:0}.c{max-width:none;padding:0}}
+
+</style>
+</head>
+<body>
+<div class="c">
+<h1>💰 50/30/20 Budget Planner</h1>
+<p class="lead">Enter your monthly take-home income and your expenses. See your 50/30/20 split (needs, wants, savings) and whether you are on track – then print it.</p>
+<div class="card"><div class="row"><div><label for="inc">Monthly take-home income (₹)</label><input id="inc" type="number" min="0" step="500" value="50000" inputmode="numeric"></div>
+<div><label for="sp">Split</label><select id="sp"><option value="50,30,20">50 / 30 / 20 (classic)</option><option value="60,20,20">60 / 20 / 20</option><option value="70,20,10">70 / 20 / 10</option></select></div></div></div>
+<div class="card" aria-live="polite"><div class="stats"><div class="stat"><span class="note">Needs target</span><b id="tn">–</b><span class="note" id="an"></span></div><div class="stat"><span class="note">Wants target</span><b id="tw">–</b><span class="note" id="aw"></span></div><div class="stat"><span class="note">Savings target</span><b id="ts">–</b><span class="note" id="as"></span></div></div></div>
+<div class="card"><b>Your expenses</b><div class="wrap"><table style="margin-top:8px"><thead><tr><th>Expense</th><th>Type</th><th class="n">₹ / month</th><th class="noprint"></th></tr></thead><tbody id="ex"></tbody></table></div>
+<div class="row noprint" style="margin-top:10px"><div><input id="en" placeholder="e.g. Rent"></div><div><select id="et"><option value="n">Need</option><option value="w">Want</option><option value="s">Saving / investment</option></select></div><div><input id="ea" type="number" min="0" placeholder="Amount"></div><div><button id="add" type="button">Add</button></div><div><button class="ghost" id="pr" type="button">Print</button></div></div>
+<p class="note">Needs: rent/EMI, groceries, bills, transport, school fees. Wants: eating out, shopping, subscriptions, trips. Savings: SIP, PPF, emergency fund, extra loan repayment. The 50/30/20 rule is a simple guideline, not financial advice.</p></div>
+<div class="card noprint"><b>From Amezly</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn" href="https://amezly.com/shop/">Printable planners & downloads</a> <a class="btn alt" href="https://amezly.com/">Amezly home</a> </div></div>
+<p class="foot">Free open-source tool by <a href="https://amezly.com/">Amezly</a>. <a class="noprint" href="https://github.com/krisikart-design/budget-planner-50-30-20">Code on GitHub</a></p>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K="amezly-budget-v1",E=[],f=function(n){return "₹"+Math.round(n).toLocaleString("en-IN")};
+try{E=JSON.parse(localStorage.getItem(K))||[]}catch(e){}if(!E.length)E=[["Rent","n",15000],["Groceries","n",8000],["Eating out","w",3000],["SIP","s",5000]];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function draw(){localStorage.setItem(K,JSON.stringify(E));var inc=+$("inc").value||0,p=$("sp").value.split(",").map(Number),sum={n:0,w:0,s:0},L={n:"Need",w:"Want",s:"Saving"};
+$("ex").innerHTML=E.map(function(x,i){sum[x[1]]+=+x[2]||0;return "<tr><td>"+esc(x[0])+"</td><td>"+L[x[1]]+"</td><td class=n>"+f(x[2])+"</td><td class=noprint><button class=ghost data-i="+i+" style='padding:2px 8px'>×</button></td></tr>"}).join("")+"<tr><td colspan=2><b>Total</b></td><td class=n><b>"+f(sum.n+sum.w+sum.s)+"</b></td><td class=noprint></td></tr>";
+[["n",0,"tn","an"],["w",1,"tw","aw"],["s",2,"ts","as"]].forEach(function(r){var tgt=inc*p[r[1]]/100,act=sum[r[0]];$(r[2]).textContent=f(tgt)+" ("+p[r[1]]+"%)";$(r[3]).textContent="You: "+f(act)+(r[0]==="s"?(act>=tgt?" ✓ on track":" – "+f(tgt-act)+" short"):(act<=tgt?" ✓ within":" – "+f(act-tgt)+" over"));});}
+$("ex").addEventListener("click",function(e){if(e.target.dataset.i!=null){E.splice(+e.target.dataset.i,1);draw();}});
+$("add").addEventListener("click",function(){var n=$("en").value.trim(),a=+$("ea").value;if(n&&a>0){E.push([n.slice(0,40),$("et").value,a]);$("en").value="";$("ea").value="";draw();}});
+$("pr").addEventListener("click",function(){window.print()});document.addEventListener("input",function(e){if(e.target.id==="inc")draw()});document.addEventListener("change",draw);draw();
+})();
+</script>
+</body>
+</html>
